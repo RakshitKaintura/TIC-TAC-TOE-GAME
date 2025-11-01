@@ -1,0 +1,131 @@
+/* Reset basic margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Body styling */
+body {
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main container */
+main {
+    text-align: center;
+}
+
+/* Game title */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Game board container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3x3 grid for the Tic Tac Toe boxes */
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+}
+
+/* Each box button */
+.box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.box:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.box:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Reset and New Game buttons */
+#reset-btn, #new-btn {
+    margin-top: 2rem;
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    border: none;
+    background-color: #00bcd4;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#reset-btn:hover, #new-btn:hover {
+    background-color: #0097a7;
+    transform: translateY(-2px);
+}
+
+/* Message container (winner display) */
+.msg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 2rem;
+    z-index: 10;
+}
+
+.hide {
+    display: none;
+}
+
+/* Winner message text */
+#msg {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #ffeb3b;
+    text-shadow: 0 0 10px #ffeb3b;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    .game {
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+        gap: 8px;
+    }
+
+    .box {
+        font-size: 2rem;
+    }
+
+    #msg {
+        font-size: 1.8rem;
+    }
+}
